@@ -1,4 +1,108 @@
+
 package org.example;
 
-public class FoodItem {
+import java.util.ArrayList;
+
+public class FoodItem extends MenuItem {
+
+    private String foodCategory;
+    private String size;
+    private double basePrice;
+    private ArrayList<Topping> selectedToppings;
+    private String condiments;
+    private String includedSide;
+    private String optionalAccompaniment;
+    private String specialOption;
+
+    public FoodItem(String foodName, String foodCategory, String size) {
+        super(foodName);
+
+        this.foodCategory = foodCategory;
+        this.size = size;
+        this.selectedToppings = new ArrayList<>();
+        this.condiments = "";
+        this.includedSide = "";
+        this.optionalAccompaniment = "";
+        this.specialOption = "";
+
+        if (size.equalsIgnoreCase("Small")) {
+            basePrice = 10.00;
+        } else if (size.equalsIgnoreCase("Medium")) {
+            basePrice = 15.00;
+        } else if (size.equalsIgnoreCase("Large")) {
+            basePrice = 20.00;
+        } else {
+            throw new IllegalArgumentException("Invalid food size.");
+        }
+    }
+
+    public void addTopping(Topping topping) {
+        selectedToppings.add(topping);
+    }
+
+    public void removeTopping(Topping topping) {
+        selectedToppings.remove(topping);
+    }
+
+    public void setCondiments(String condiments) {
+        this.condiments = condiments;
+    }
+
+    public void setIncludedSide(String includedSide) {
+        this.includedSide = includedSide;
+    }
+
+    public void setOptionalAccompaniment(String optionalAccompaniment) {
+        this.optionalAccompaniment = optionalAccompaniment;
+    }
+
+    public void setSpecialOption(String specialOption) {
+        this.specialOption = specialOption;
+    }
+
+    public String getFoodCategory() {
+        return foodCategory;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public ArrayList<Topping> getSelectedToppings() {
+        return selectedToppings;
+    }
+
+    public double calculatePrice() {
+        double total = basePrice;
+
+        int sizeNumber = 1;
+
+        if (size.equalsIgnoreCase("Medium")) {
+            sizeNumber = 2;
+        } else if (size.equalsIgnoreCase("Large")) {
+            sizeNumber = 3;
+        }
+
+        for (Topping topping : selectedToppings) {
+            total += topping.getPrice(sizeNumber);
+        }
+
+        return total;
+    }
+
+    public void displayDetails() {
+        System.out.println("Food: " + getName());
+        System.out.println("Category: " + foodCategory);
+        System.out.println("Size: " + size);
+        System.out.println("Selected Toppings:");
+
+        for (Topping topping : selectedToppings) {
+            System.out.println("- " + topping.getName());
+        }
+
+        System.out.println("Condiments: " + condiments);
+        System.out.println("Included Side: " + includedSide);
+        System.out.println("Optional Accompaniment: " + optionalAccompaniment);
+        System.out.println("Total: $" + calculatePrice());
+    }
 }
