@@ -53,7 +53,7 @@ public class Menu {
         try {
             java.io.InputStream input =
                     getClass().getClassLoader()
-                            .getResourceAsStream("src/main/resources/toppings.txt");
+                            .getResourceAsStream("toppings.txt");
 
             if (input == null) {
                 System.out.println("Topping file not found.");
