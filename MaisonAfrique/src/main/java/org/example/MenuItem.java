@@ -1,39 +1,16 @@
-
 package org.example;
 
-public class Drink extends MenuItem {
+public abstract class MenuItem {
 
-    private String size;
-    private double price;
+    private String name;
 
-    public Drink(String drinkName, String size) {
-        super(drinkName);
-
-        this.size = size;
-
-        if (size.equalsIgnoreCase("Small")) {
-            price = 2.00;
-        } else if (size.equalsIgnoreCase("Medium")) {
-            price = 2.50;
-        } else if (size.equalsIgnoreCase("Large")) {
-            price = 3.00;
-        } else {
-            throw new IllegalArgumentException("Invalid drink size.");
-        }
+    public MenuItem(String name) {
+        this.name = name;
     }
 
-    public String getSize() {
-        return size;
+    public String getName() {
+        return name;
     }
 
-    @Override
-    public double calculatePrice() {
-        return price;
-    }
-
-    public void displayDetails() {
-        System.out.println("Drink: " + getName());
-        System.out.println("Size: " + size);
-        System.out.printf("Price: $%.2f%n", calculatePrice());
-    }
+    public abstract double calculatePrice();
 }

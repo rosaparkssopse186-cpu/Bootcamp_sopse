@@ -1,0 +1,79 @@
+
+package org.example;
+
+import java.util.ArrayList;
+
+public class Order {
+
+    private ArrayList<MenuItem> items;
+
+    public Order() {
+        items = new ArrayList<>();
+    }
+
+    public void addItem(MenuItem item) {
+        items.add(item);
+    }
+
+    public void removeItem(int index) {
+        if (index >= 0 && index < items.size()) {
+            items.remove(index);
+        } else {
+            System.out.println("Invalid item selection.");
+        }
+    }
+
+    public double calculateTotal() {
+        double total = 0.0;
+
+        for (MenuItem item : items) {
+            total += item.calculatePrice();
+        }
+
+        return total;
+    }
+
+    public void displayOrder() {
+        System.out.println("\n===== MAISON D'AFRIQUE ORDER =====");
+
+        if (items.isEmpty()) {
+            System.out.println("Your order is empty.");
+        } else {
+            for (int i = 0; i < items.size(); i++) {
+                System.out.println("\nItem " + (i + 1));
+                System.out.println(items.get(i).getName());
+                System.out.printf("Price: $%.2f%n",
+                        items.get(i).calculatePrice());
+            }
+        }
+
+        System.out.println("--------------------------------");
+        System.out.printf("Order Total: $%.2f%n", calculateTotal());
+    }
+
+    public boolean isValid() {
+        boolean hasFood = false;
+        boolean hasDrinkOrSide = false;
+
+        for (MenuItem item : items) {
+            if (item instanceof FoodItem) {
+                hasFood = true;
+            }
+
+            if (item instanceof Drink || item instanceof Side) {
+                hasDrinkOrSide = true;
+            }
+        }
+
+        return hasFood || hasDrinkOrSide;
+    }
+
+    public void cancelOrder() {
+        items.clear();
+        System.out.println("Order cancelled.");
+    }
+
+    public ArrayList<MenuItem> getItems() {
+        return new ArrayList<>(items);
+    }
+}

@@ -26,6 +26,7 @@ public class Drink extends MenuItem {
         return size;
     }
 
+    @Override
     public double calculatePrice() {
         return price;
     }
