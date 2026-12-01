@@ -1,3 +1,4 @@
+
 package org.example;
 
 import java.util.ArrayList;
@@ -18,6 +19,34 @@ public class Menu {
         System.out.println("2. Street Food");
         System.out.println("3. Grilled & Barbecue");
         System.out.println("4. Soups & Stews");
+    }
+
+    public void displayFoodItems(int category) {
+
+        System.out.println("\n===== AVAILABLE MEALS =====");
+
+        if (category == 1) {
+            System.out.println("1. Fufu Corn & Njama Njama");
+            System.out.println("2. Eru & Water Fufu");
+            System.out.println("3. Ndole, Sweet Plantains & Fermented Cassava");
+
+        } else if (category == 2) {
+            System.out.println("1. Puff-Puff and Beans");
+            System.out.println("2. Suya");
+            System.out.println("3. Roasted Corn");
+
+        } else if (category == 3) {
+            System.out.println("1. Poisson Braisé (Grilled Fish)");
+            System.out.println("2. Poulet Braisé (Grilled Chicken)");
+            System.out.println("3. Grilled Meat");
+
+        } else if (category == 4) {
+            System.out.println("1. Pepper Soup");
+            System.out.println("2. Tomato Stew");
+
+        } else {
+            System.out.println("Invalid food category.");
+        }
     }
 
     public void displayDrinks() {
