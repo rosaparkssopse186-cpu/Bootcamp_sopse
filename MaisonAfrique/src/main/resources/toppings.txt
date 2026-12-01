@@ -1,0 +1,21 @@
+Beef|true|1.00|2.00|3.00
+Chicken|true|1.00|2.00|3.00
+Goat Meat|true|1.00|2.00|3.00
+Smoked Fish|true|1.00|2.00|3.00
+Fresh Fish|true|1.00|2.00|3.00
+Shrimp|true|1.00|2.00|3.00
+Extra Meat|true|0.50|1.00|1.50
+Boiled Egg|true|0.75|1.50|2.25
+Avocado|true|0.75|1.50|2.25
+Extra Plantains|true|0.75|1.50|2.25
+Mushrooms|true|0.75|1.50|2.25
+Extra Sauce|true|0.30|0.60|0.90
+Spinach|false|0.00|0.00|0.00
+Carrots|false|0.00|0.00|0.00
+Green Beans|false|0.00|0.00|0.00
+Cabbage|false|0.00|0.00|0.00
+Onions|false|0.00|0.00|0.00
+Tomatoes|false|0.00|0.00|0.00
+Bell Peppers|false|0.00|0.00|0.00
+Plantains|false|0.00|0.00|0.00
+African Seasoning|false|0.00|0.00|0.00
