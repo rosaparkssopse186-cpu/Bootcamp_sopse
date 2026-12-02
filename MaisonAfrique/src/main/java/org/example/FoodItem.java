@@ -66,6 +66,10 @@ public class FoodItem extends MenuItem {
         this.optionalAccompaniment = optionalAccompaniment;
     }
 
+    public String getOptionalAccompaniment() {
+        return optionalAccompaniment;
+    }
+
     public void setSpecialOption(String specialOption) {
         this.specialOption = specialOption;
     }

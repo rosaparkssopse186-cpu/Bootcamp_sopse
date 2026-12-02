@@ -57,6 +57,11 @@ public class Order {
                     System.out.println("Category: " + food.getFoodCategory());
                     System.out.println("Size: " + food.getSize());
 
+                    if (!food.getOptionalAccompaniment().isEmpty()) {
+                        System.out.println("Optional Accompaniment: "
+                                + food.getOptionalAccompaniment());
+                    }
+
                     System.out.println("Toppings:");
 
                     if (food.getSelectedToppings().isEmpty()) {
@@ -67,8 +72,13 @@ public class Order {
                         }
                     }
 
-                    System.out.println("Condiments: " +
-                            food.getCondiments());
+                    String condiments = food.getCondiments();
+
+                    if (condiments == null || condiments.isEmpty()) {
+                        System.out.println("Condiments: None");
+                    } else {
+                        System.out.println("Condiments: " + condiments);
+                    }
 
                     System.out.println("Included Sides:");
 

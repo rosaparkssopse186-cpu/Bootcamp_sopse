@@ -1,0 +1,27 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/2/2026
+Purchase Time: 02:06 AM
+
+========== ORDER DETAILS ==========
+
+Food: Roasted Corn
+Category: Street Food
+Size: Medium
+Optional Accompaniment: African Pear
+Toppings:
+- None
+Condiments: None
+Included Sides:
+- None
+Price: $15.00
+
+----------------------------------
+TOTAL: $15.00
+
+==================================
+       Thank you for visiting!
+==================================

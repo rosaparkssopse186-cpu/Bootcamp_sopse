@@ -1,3 +1,4 @@
+
 package org.example;
 
 import java.util.Scanner;
@@ -301,6 +302,39 @@ public class Main {
 
         FoodItem food = new FoodItem(mealName, categoryName, size);
 
+        // OPTIONAL AFRICAN PEAR ACCOMPANIMENT
+
+        if (mealName.equals("Roasted Corn")) {
+
+            String answer = "";
+
+            while (!answer.equalsIgnoreCase("Y")
+                    && !answer.equalsIgnoreCase("N")) {
+
+                System.out.print(
+                        "\nWould you like African Pear with your Roasted Corn? (Y/N): ");
+
+                answer = scanner.nextLine().trim();
+
+                if (answer.equalsIgnoreCase("Y")) {
+
+                    food.setOptionalAccompaniment("African Pear");
+
+                    System.out.println("African Pear added successfully!");
+
+                } else if (answer.equalsIgnoreCase("N")) {
+
+                    System.out.println(
+                            "No additional accompaniment selected.");
+
+                } else {
+
+                    System.out.println(
+                            "Invalid response. Please enter Y or N.");
+                }
+            }
+        }
+
         // CUSTOMER TOPPING CUSTOMIZATION
 
         System.out.println("\n===== CUSTOMIZE YOUR MEAL =====");
@@ -483,6 +517,12 @@ public class Main {
         System.out.println("Meal: " + mealName);
         System.out.println("Category: " + categoryName);
         System.out.println("Size: " + size);
+
+        if (!food.getOptionalAccompaniment().isEmpty()) {
+            System.out.println(
+                    "Optional Accompaniment: "
+                            + food.getOptionalAccompaniment());
+        }
 
         if (!selectedCondiments.isEmpty()) {
             System.out.println(

@@ -57,6 +57,11 @@ public class Receipt {
                     writer.write("Category: " + food.getFoodCategory() + "\n");
                     writer.write("Size: " + food.getSize() + "\n");
 
+                    if (!food.getOptionalAccompaniment().isEmpty()) {
+                        writer.write("Optional Accompaniment: "
+                                + food.getOptionalAccompaniment() + "\n");
+                    }
+
                     writer.write("Toppings:\n");
 
                     if (food.getSelectedToppings().isEmpty()) {
@@ -69,7 +74,8 @@ public class Receipt {
 
                     writer.write("Condiments: ");
 
-                    if (food.getCondiments().isEmpty()) {
+                    if (food.getCondiments() == null
+                            || food.getCondiments().isEmpty()) {
                         writer.write("None\n");
                     } else {
                         writer.write(food.getCondiments() + "\n");
