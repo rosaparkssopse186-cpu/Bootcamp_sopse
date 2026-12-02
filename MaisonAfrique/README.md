@@ -220,3 +220,5 @@ The project provided an opportunity to practice:
 ---
 
 *Bringing the taste of Cameroon to every table.* 🇨🇲
+## UML Diagram
+![UML Diagram](docs/Maison_DAfrique_UML_Clean_Final.png)
