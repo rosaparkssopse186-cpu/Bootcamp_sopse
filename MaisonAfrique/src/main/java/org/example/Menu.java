@@ -1,4 +1,3 @@
-
 package org.example;
 
 import java.util.ArrayList;
@@ -75,6 +74,37 @@ public class Menu {
                 System.out.println("Regular topping - Free");
             }
         }
+    }
+
+    public void displayCondiments() {
+        System.out.println("\n===== SELECT YOUR CONDIMENTS =====");
+        System.out.println("1. House Pepper Sauce");
+        System.out.println("2. Hot Pepper Sauce");
+        System.out.println("3. Mild Pepper Sauce");
+        System.out.println("4. Garlic Sauce");
+        System.out.println("5. Green Pepper Sauce");
+        System.out.println("6. House Special Sauce");
+        System.out.println("Enter 0 when finished or if you do not want any.");
+    }
+
+    public boolean isValidCondiment(String condiment) {
+
+        String[] condiments = {
+                "House Pepper Sauce",
+                "Hot Pepper Sauce",
+                "Mild Pepper Sauce",
+                "Garlic Sauce",
+                "Green Pepper Sauce",
+                "House Special Sauce"
+        };
+
+        for (String name : condiments) {
+            if (name.equalsIgnoreCase(condiment.trim())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public void loadToppingsFromFile() {

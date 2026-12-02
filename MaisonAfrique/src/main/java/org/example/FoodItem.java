@@ -48,6 +48,10 @@ public class FoodItem extends MenuItem {
         this.condiments = condiments;
     }
 
+    public String getCondiments() {
+        return condiments;
+    }
+
     public void setIncludedSide(String includedSide) {
         this.includedSide = includedSide;
     }
