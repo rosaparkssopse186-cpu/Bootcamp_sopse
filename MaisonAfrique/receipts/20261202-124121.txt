@@ -1,0 +1,27 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/2/2026
+Purchase Time: 12:41 PM
+
+========== ORDER DETAILS ==========
+
+Food: Signature Poulet DG
+Category: Signature Items
+Size: Medium
+Toppings:
+- None
+Condiments: None
+Included Sides:
+- None
+Special Instructions: no onions
+Price: $15.00
+
+----------------------------------
+TOTAL: $15.00
+
+==================================
+       Thank you for visiting!
+==================================

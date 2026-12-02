@@ -13,8 +13,10 @@ public class FoodItem extends MenuItem {
     private ArrayList<String> includedSides;
     private String optionalAccompaniment;
     private String specialOption;
+    private String signatureIngredients;
 
     public FoodItem(String foodName, String foodCategory, String size) {
+
         super(foodName);
 
         this.foodCategory = foodCategory;
@@ -24,6 +26,7 @@ public class FoodItem extends MenuItem {
         this.includedSides = new ArrayList<>();
         this.optionalAccompaniment = "";
         this.specialOption = "";
+        this.signatureIngredients = "";
 
         if (size.equalsIgnoreCase("Small")) {
             basePrice = 10.00;
@@ -71,11 +74,23 @@ public class FoodItem extends MenuItem {
     }
 
     public void setSpecialOption(String specialOption) {
-        this.specialOption = specialOption == null ? "" : specialOption.trim();
+        if (specialOption == null) {
+            this.specialOption = "";
+        } else {
+            this.specialOption = specialOption.trim();
+        }
     }
 
     public String getSpecialOption() {
         return specialOption;
+    }
+
+    public void setSignatureIngredients(String signatureIngredients) {
+        this.signatureIngredients = signatureIngredients;
+    }
+
+    public String getSignatureIngredients() {
+        return signatureIngredients;
     }
 
     public String getFoodCategory() {
@@ -92,6 +107,7 @@ public class FoodItem extends MenuItem {
 
     @Override
     public double calculatePrice() {
+
         double total = basePrice;
 
         int sizeNumber = 1;
@@ -110,11 +126,17 @@ public class FoodItem extends MenuItem {
     }
 
     public void displayDetails() {
+
         System.out.println("Food: " + getName());
         System.out.println("Category: " + foodCategory);
         System.out.println("Size: " + size);
 
-        System.out.println("Selected Toppings:");
+        if (!signatureIngredients.isEmpty()) {
+            System.out.println(
+                    "Included Signature Ingredients: " + signatureIngredients);
+        }
+
+        System.out.println("Toppings:");
 
         if (selectedToppings.isEmpty()) {
             System.out.println("- None");
@@ -137,15 +159,15 @@ public class FoodItem extends MenuItem {
         }
 
         if (!optionalAccompaniment.isEmpty()) {
-            System.out.println("Optional Accompaniment: " + optionalAccompaniment);
+            System.out.println(
+                    "Optional Accompaniment: " + optionalAccompaniment);
         }
 
-        if (specialOption.isEmpty()) {
-            System.out.println("Special Instructions: None");
-        } else {
-            System.out.println("Special Instructions: " + specialOption);
+        if (!specialOption.isEmpty()) {
+            System.out.println(
+                    "Special Instructions: " + specialOption);
         }
 
-        System.out.println("Total: $" + calculatePrice());
+        System.out.printf("Total: $%.2f%n", calculatePrice());
     }
 }

@@ -1,15 +1,14 @@
 
 package org.example;
 
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-
         Menu menu = new Menu();
         Receipt receipt = new Receipt();
 
@@ -21,7 +20,6 @@ public class Main {
         boolean running = true;
 
         while (running) {
-
             System.out.println("\n===== MAIN MENU =====");
             System.out.println("1. New Order");
             System.out.println("2. Finish Customer");
@@ -31,192 +29,147 @@ public class Main {
             String choice = scanner.nextLine().trim();
 
             if (choice.equals("1")) {
-
                 Order order = new Order();
-
-                System.out.println("\nNew order started!");
-
-                boolean ordering = true;
-
-                while (ordering) {
-
-                    System.out.println("\n===== NEW ORDER =====");
-                    System.out.println("1. Add Food Item");
-                    System.out.println("2. Add Drink");
-                    System.out.println("3. Add Main Side");
-                    System.out.println("4. View Order");
-                    System.out.println("5. Remove Item");
-                    System.out.println("6. Checkout");
-                    System.out.println("7. Cancel Order");
-                    System.out.println("8. Back to Main Menu");
-                    System.out.print("Select an option: ");
-
-                    String orderChoice = scanner.nextLine().trim();
-
-                    if (orderChoice.equals("1")) {
-
-                        addFoodItem(scanner, menu, order);
-
-                    } else if (orderChoice.equals("2")) {
-
-                        addDrink(scanner, menu, order);
-
-                    } else if (orderChoice.equals("3")) {
-
-                        addSide(scanner, menu, order);
-
-                    } else if (orderChoice.equals("4")) {
-
-                        order.displayOrder();
-
-                    } else if (orderChoice.equals("5")) {
-
-                        removeItem(scanner, order);
-
-                    } else if (orderChoice.equals("6")) {
-
-                        if (order.isValid()) {
-
-                            System.out.println("\n===== CHECKOUT =====");
-                            order.displayOrder();
-
-                            String confirm = "";
-
-                            while (!confirm.equalsIgnoreCase("Y")
-                                    && !confirm.equalsIgnoreCase("N")) {
-
-                                System.out.print(
-                                        "\nConfirm and save this order? (Y/N): ");
-
-                                confirm = scanner.nextLine().trim();
-
-                                if (!confirm.equalsIgnoreCase("Y")
-                                        && !confirm.equalsIgnoreCase("N")) {
-
-                                    System.out.println(
-                                            "Invalid response. Please enter Y or N.");
-                                }
-                            }
-
-                            if (confirm.equalsIgnoreCase("Y")) {
-
-                                receipt.saveReceipt(order);
-                                ordering = false;
-
-                            } else {
-
-                                System.out.println(
-                                        "Checkout cancelled. You can continue editing your order.");
-                            }
-
-                        } else {
-
-                            System.out.println("\nYour order is empty.");
-
-                            System.out.println(
-                                    "Add food, a drink, or a main side before checkout.");
-                        }
-
-                    } else if (orderChoice.equals("7")) {
-
-                        String confirm = "";
-
-                        while (!confirm.equalsIgnoreCase("Y")
-                                && !confirm.equalsIgnoreCase("N")) {
-
-                            System.out.print(
-                                    "\nAre you sure you want to cancel this order? (Y/N): ");
-
-                            confirm = scanner.nextLine().trim();
-
-                            if (!confirm.equalsIgnoreCase("Y")
-                                    && !confirm.equalsIgnoreCase("N")) {
-
-                                System.out.println(
-                                        "Invalid response. Please enter Y or N.");
-                            }
-                        }
-
-                        if (confirm.equalsIgnoreCase("Y")) {
-
-                            order.cancelOrder();
-                            ordering = false;
-
-                        } else {
-
-                            System.out.println("Order cancellation stopped.");
-                        }
-
-                    } else if (orderChoice.equals("8")) {
-
-                        if (order.isValid()) {
-
-                            String confirmBack = "";
-
-                            while (!confirmBack.equalsIgnoreCase("Y")
-                                    && !confirmBack.equalsIgnoreCase("N")) {
-
-                                System.out.print(
-                                        "\nGoing back will cancel your order. Continue? (Y/N): ");
-
-                                confirmBack = scanner.nextLine().trim();
-
-                                if (!confirmBack.equalsIgnoreCase("Y")
-                                        && !confirmBack.equalsIgnoreCase("N")) {
-
-                                    System.out.println(
-                                            "Invalid response. Please enter Y or N.");
-                                }
-                            }
-
-                            if (confirmBack.equalsIgnoreCase("Y")) {
-
-                                order.cancelOrder();
-                                ordering = false;
-
-                            } else {
-
-                                System.out.println(
-                                        "Okay, you can continue your order.");
-                            }
-
-                        } else {
-
-                            System.out.println("\nReturning to main menu...");
-                            ordering = false;
-                        }
-
-                    } else {
-
-                        System.out.println(
-                                "Invalid selection. Please try again.");
-                    }
-                }
+                runOrder(scanner, menu, receipt, order);
 
             } else if (choice.equals("2")) {
-
-                System.out.println(
-                        "\nThank you for visiting Maison D'Afrique!");
+                System.out.println("\nThank you for visiting Maison D'Afrique!");
 
             } else if (choice.equals("3")) {
-
-                System.out.println("\n==================================");
-                System.out.println(
-                        "  Thank you for visiting Maison D'Afrique!");
-                System.out.println(
-                        "  We hope to see you again soon.");
-                System.out.println("==================================");
-
+                System.out.println("\nThank you for visiting Maison D'Afrique!");
+                System.out.println("We hope to see you again soon.");
                 running = false;
 
             } else {
-
-                System.out.println(
-                        "Invalid selection. Please try again.");
+                System.out.println("Invalid selection. Please try again.");
             }
         }
 
         scanner.close();
+    }
+
+    // ORDER MENU
+
+    public static void runOrder(
+            Scanner scanner, Menu menu, Receipt receipt, Order order) {
+
+        boolean ordering = true;
+
+        while (ordering) {
+            System.out.println("\n===== NEW ORDER =====");
+            System.out.println("1. Add Food Item");
+            System.out.println("2. Add Drink");
+            System.out.println("3. Add Main Side");
+            System.out.println("4. View Order");
+            System.out.println("5. Remove Item");
+            System.out.println("6. Checkout");
+            System.out.println("7. Cancel Order");
+            System.out.println("8. Order Signature Item");
+            System.out.println("9. Back to Main Menu");
+            System.out.print("Select an option: ");
+
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equals("1")) {
+                addFoodItem(scanner, menu, order);
+
+            } else if (choice.equals("2")) {
+                addDrink(scanner, menu, order);
+
+            } else if (choice.equals("3")) {
+                addSide(scanner, menu, order);
+
+            } else if (choice.equals("4")) {
+                order.displayOrder();
+
+            } else if (choice.equals("5")) {
+                removeItem(scanner, order);
+
+            } else if (choice.equals("6")) {
+                if (order.isValid()) {
+                    order.displayOrder();
+
+                    if (confirm(scanner, "Confirm and save this order?")) {
+                        receipt.saveReceipt(order);
+                        ordering = false;
+                    }
+                } else {
+                    System.out.println("Your order is empty.");
+                }
+
+            } else if (choice.equals("7")) {
+                if (confirm(scanner, "Are you sure you want to cancel this order?")) {
+                    order.cancelOrder();
+                    ordering = false;
+                }
+
+            } else if (choice.equals("8")) {
+                addSignatureItem(scanner, menu, order);
+
+            } else if (choice.equals("9")) {
+                if (!order.isValid()) {
+                    ordering = false;
+                } else if (confirm(scanner, "Going back will cancel your order. Continue?")) {
+                    order.cancelOrder();
+                    ordering = false;
+                }
+
+            } else {
+                System.out.println("Invalid selection. Please try again.");
+            }
+        }
+    }
+
+    // REUSABLE CONFIRMATION
+
+    public static boolean confirm(Scanner scanner, String message) {
+
+        while (true) {
+            System.out.print("\n" + message + " (Y/N): ");
+            String answer = scanner.nextLine().trim();
+
+            if (answer.equalsIgnoreCase("Y")) return true;
+            if (answer.equalsIgnoreCase("N")) return false;
+
+            System.out.println("Please enter Y or N.");
+        }
+    }
+
+    // REUSABLE SIZE SELECTION
+
+    public static String selectSize(Scanner scanner, boolean drink) {
+
+        while (true) {
+            System.out.println("\n===== SELECT SIZE =====");
+
+            if (drink) {
+                System.out.println("1. Small - $2.00");
+                System.out.println("2. Medium - $2.50");
+                System.out.println("3. Large - $3.00");
+            } else {
+                System.out.println("1. Small - $10.00");
+                System.out.println("2. Medium - $15.00");
+                System.out.println("3. Large - $20.00");
+            }
+
+            System.out.println("0. Cancel");
+            System.out.print("Select a size: ");
+
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equals("1")) return "Small";
+            if (choice.equals("2")) return "Medium";
+            if (choice.equals("3")) return "Large";
+            if (choice.equals("0")) return "";
+
+            System.out.println("Invalid size. Please try again.");
+        }
+    }
+
+    public static int getSizeNumber(String size) {
+        if (size.equals("Medium")) return 2;
+        if (size.equals("Large")) return 3;
+        return 1;
     }
 
     // ADD FOOD ITEM
@@ -226,203 +179,295 @@ public class Main {
 
         System.out.println("\n===== ADD FOOD ITEM =====");
 
-        String categoryName = "";
-        int category = 0;
+        menu.displayFoodCategories();
+        System.out.println("0. Back to New Order Menu");
+        System.out.print("Select a category: ");
 
-        while (category == 0) {
+        String choice = scanner.nextLine().trim();
 
-            menu.displayFoodCategories();
+        if (choice.equals("0")) return;
 
-            System.out.println("0. Back to New Order Menu");
-            System.out.print("\nSelect a food category: ");
+        int category;
+        String categoryName;
 
-            String categoryChoice = scanner.nextLine().trim();
-
-            if (categoryChoice.equals("1")) {
-
-                category = 1;
-                categoryName = "Traditional Meals";
-
-            } else if (categoryChoice.equals("2")) {
-
-                category = 2;
-                categoryName = "Street Food";
-
-            } else if (categoryChoice.equals("3")) {
-
-                category = 3;
-                categoryName = "Grilled & Barbecue";
-
-            } else if (categoryChoice.equals("4")) {
-
-                category = 4;
-                categoryName = "Soups & Stews";
-
-            } else if (categoryChoice.equals("0")) {
-
-                System.out.println("Returning to New Order Menu...");
-                return;
-
-            } else {
-
-                System.out.println(
-                        "Invalid food category. Please try again.");
-            }
+        if (choice.equals("1")) {
+            category = 1;
+            categoryName = "Traditional Meals";
+        } else if (choice.equals("2")) {
+            category = 2;
+            categoryName = "Street Food";
+        } else if (choice.equals("3")) {
+            category = 3;
+            categoryName = "Grilled & Barbecue";
+        } else if (choice.equals("4")) {
+            category = 4;
+            categoryName = "Soups & Stews";
+        } else {
+            System.out.println("Invalid category.");
+            return;
         }
 
-        // MEAL SELECTION
+        String[] meals;
 
-        String mealName = "";
-
-        while (mealName.isEmpty()) {
-
-            menu.displayFoodItems(category);
-
-            System.out.print("\nSelect a meal: ");
-            String mealChoice = scanner.nextLine().trim();
-
-            if (category == 1) {
-
-                if (mealChoice.equals("1")) {
-                    mealName = "Fufu Corn & Njama Njama";
-                } else if (mealChoice.equals("2")) {
-                    mealName = "Eru & Water Fufu";
-                } else if (mealChoice.equals("3")) {
-                    mealName = "Ndole, Sweet Plantains & Fermented Cassava";
-                }
-
-            } else if (category == 2) {
-
-                if (mealChoice.equals("1")) {
-                    mealName = "Puff-Puff and Beans";
-                } else if (mealChoice.equals("2")) {
-                    mealName = "Suya";
-                } else if (mealChoice.equals("3")) {
-                    mealName = "Roasted Corn";
-                }
-
-            } else if (category == 3) {
-
-                if (mealChoice.equals("1")) {
-                    mealName = "Poisson Braisé (Grilled Fish)";
-                } else if (mealChoice.equals("2")) {
-                    mealName = "Poulet Braisé (Grilled Chicken)";
-                } else if (mealChoice.equals("3")) {
-                    mealName = "Grilled Meat";
-                }
-
-            } else if (category == 4) {
-
-                if (mealChoice.equals("1")) {
-                    mealName = "Pepper Soup";
-                } else if (mealChoice.equals("2")) {
-                    mealName = "Tomato Stew";
-                }
-            }
-
-            if (mealName.isEmpty()) {
-
-                System.out.println(
-                        "Invalid meal selection. Please try again.");
-            }
+        if (category == 1) {
+            meals = new String[]{
+                    "Fufu Corn & Njama Njama",
+                    "Eru & Water Fufu",
+                    "Ndole, Sweet Plantains & Fermented Cassava"
+            };
+        } else if (category == 2) {
+            meals = new String[]{
+                    "Puff-Puff and Beans", "Suya", "Roasted Corn"
+            };
+        } else if (category == 3) {
+            meals = new String[]{
+                    "Poisson Braisé (Grilled Fish)",
+                    "Poulet Braisé (Grilled Chicken)",
+                    "Grilled Meat"
+            };
+        } else {
+            meals = new String[]{"Pepper Soup", "Tomato Stew"};
         }
 
-        // SELECT FOOD SIZE
+        menu.displayFoodItems(category);
+        System.out.print("Select a meal: ");
+        String mealChoice = scanner.nextLine().trim();
 
-        String size = "";
-        int sizeNumber = 0;
+        int mealNumber;
 
-        while (sizeNumber == 0) {
-
-            System.out.println("\n===== SELECT FOOD SIZE =====");
-            System.out.println("1. Small - $10.00");
-            System.out.println("2. Medium - $15.00");
-            System.out.println("3. Large - $20.00");
-
-            System.out.print("Select a size: ");
-            String sizeChoice = scanner.nextLine().trim();
-
-            if (sizeChoice.equals("1")) {
-
-                size = "Small";
-                sizeNumber = 1;
-
-            } else if (sizeChoice.equals("2")) {
-
-                size = "Medium";
-                sizeNumber = 2;
-
-            } else if (sizeChoice.equals("3")) {
-
-                size = "Large";
-                sizeNumber = 3;
-
-            } else {
-
-                System.out.println(
-                        "Invalid size selection. Please try again.");
-            }
+        try {
+            mealNumber = Integer.parseInt(mealChoice);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid meal selection.");
+            return;
         }
+
+        if (mealNumber < 1 || mealNumber > meals.length) {
+            System.out.println("Invalid meal selection.");
+            return;
+        }
+
+        String mealName = meals[mealNumber - 1];
+        String size = selectSize(scanner, false);
+
+        if (size.isEmpty()) return;
 
         FoodItem food = new FoodItem(mealName, categoryName, size);
 
-        // OPTIONAL AFRICAN PEAR ACCOMPANIMENT
+        if (mealName.equals("Roasted Corn")
+                && confirm(scanner, "Would you like African Pear?")) {
+            food.setOptionalAccompaniment("African Pear");
+        }
 
-        if (mealName.equals("Roasted Corn")) {
+        customizeToppings(scanner, menu, food);
+        customizeCondiments(scanner, menu, food);
+        selectIncludedSides(scanner, food);
 
-            String answer = "";
+        System.out.print("\nEnter special instructions (or press Enter): ");
+        food.setSpecialOption(scanner.nextLine().trim());
 
-            while (!answer.equalsIgnoreCase("Y")
-                    && !answer.equalsIgnoreCase("N")) {
+        order.addItem(food);
 
-                System.out.print(
-                        "\nWould you like African Pear with your Roasted Corn? (Y/N): ");
+        System.out.println("\nFood added successfully!");
+        food.displayDetails();
+    }
 
-                answer = scanner.nextLine().trim();
+    // TOPPING CUSTOMIZATION
 
-                if (answer.equalsIgnoreCase("Y")) {
+    public static void customizeToppings(
+            Scanner scanner, Menu menu, FoodItem food) {
 
-                    food.setOptionalAccompaniment("African Pear");
+        System.out.println("\n===== CUSTOMIZE YOUR MEAL =====");
+        menu.displayToppings();
 
-                    System.out.println("African Pear added successfully!");
+        System.out.println("Enter topping names separated by commas.");
+        System.out.println("Enter 0 when finished.");
 
-                } else if (answer.equalsIgnoreCase("N")) {
+        while (true) {
+            System.out.print("Select topping(s): ");
+            String answer = scanner.nextLine().trim();
 
-                    System.out.println(
-                            "No additional accompaniment selected.");
+            if (answer.equals("0")) return;
 
+            for (String name : answer.split(",")) {
+                String toppingName = name.trim();
+
+                if (toppingName.isEmpty()) continue;
+
+                Topping topping = menu.findTopping(toppingName);
+
+                if (topping == null) {
+                    System.out.println(toppingName + " was not found.");
+                } else if (hasTopping(food, topping.getName())) {
+                    System.out.println(topping.getName() + " is already selected.");
                 } else {
+                    food.addTopping(topping);
+                    System.out.println(topping.getName() + " added!");
+                    System.out.printf("Additional cost: $%.2f%n",
+                            topping.getPrice(getSizeNumber(food.getSize())));
+                }
+            }
 
-                    System.out.println(
-                            "Invalid response. Please enter Y or N.");
+            System.out.printf("Current total: $%.2f%n", food.calculatePrice());
+        }
+    }
+
+    public static boolean hasTopping(FoodItem food, String name) {
+        for (Topping topping : food.getSelectedToppings()) {
+            if (topping.getName().equalsIgnoreCase(name)) return true;
+        }
+        return false;
+    }
+
+    // CONDIMENT CUSTOMIZATION
+
+    public static void customizeCondiments(
+            Scanner scanner, Menu menu, FoodItem food) {
+
+        System.out.println("\n===== CONDIMENT CUSTOMIZATION =====");
+        menu.displayCondiments();
+
+        System.out.println("Enter condiment names separated by commas.");
+        System.out.println("Enter 0 when finished.");
+
+        ArrayList<String> selected = new ArrayList<>();
+
+        while (true) {
+            System.out.print("Select condiment(s): ");
+            String answer = scanner.nextLine().trim();
+
+            if (answer.equals("0")) break;
+
+            for (String name : answer.split(",")) {
+                String condiment = menu.findCondiment(name.trim());
+
+                if (condiment == null) {
+                    System.out.println(name.trim() + " is not available.");
+                } else if (selected.contains(condiment)) {
+                    System.out.println(condiment + " is already selected.");
+                } else {
+                    selected.add(condiment);
+                    System.out.println(condiment + " added!");
                 }
             }
         }
 
-        // CUSTOMER TOPPING CUSTOMIZATION
+        food.setCondiments(String.join(", ", selected));
+    }
 
-        System.out.println("\n===== CUSTOMIZE YOUR MEAL =====");
+    // INCLUDED SIDES
 
-        menu.displayToppings();
+    public static void selectIncludedSides(
+            Scanner scanner, FoodItem food) {
 
-        System.out.println("\nEnter multiple topping names separated by commas.");
-        System.out.println("Example: Chicken, Avocado, Spinach");
-        System.out.println("Enter 0 when you are finished.");
+        System.out.println("\n===== INCLUDED SIDES =====");
+        System.out.println("1. Boiled Plantains");
+        System.out.println("2. Boiled Yams");
+        System.out.println("3. Fermented Cassava");
+        System.out.println("4. Water Fufu");
+        System.out.println("0. Finish");
 
-        boolean selectingToppings = true;
+        while (true) {
+            System.out.print("Select a side: ");
+            String choice = scanner.nextLine().trim();
 
-        while (selectingToppings) {
+            if (choice.equals("0")) return;
 
-            System.out.print("\nSelect topping(s): ");
-            String toppingInput = scanner.nextLine().trim();
+            String side = "";
 
-            if (toppingInput.equals("0")) {
+            if (choice.equals("1")) side = "Boiled Plantains";
+            else if (choice.equals("2")) side = "Boiled Yams";
+            else if (choice.equals("3")) side = "Fermented Cassava";
+            else if (choice.equals("4")) side = "Water Fufu";
 
-                selectingToppings = false;
-
+            if (side.isEmpty()) {
+                System.out.println("Invalid selection.");
             } else {
+                food.addIncludedSide(side);
+                System.out.println(side + " added!");
+            }
+        }
+    }
 
-                String[] toppingNames = toppingInput.split(",");
+    // SIGNATURE ITEMS
+
+    public static void addSignatureItem(
+            Scanner scanner, Menu menu, Order order) {
+
+        System.out.println("\n===== MAISON D'AFRIQUE SIGNATURE ITEMS =====");
+        System.out.println("1. Signature Fufu and Eru");
+        System.out.println("2. Signature Poulet DG");
+        System.out.println("3. Signature Rice and Tomato Stew with Chicken");
+        System.out.println("0. Back");
+
+        System.out.print("Select a Signature Item: ");
+        String choice = scanner.nextLine().trim();
+
+        if (choice.equals("0")) return;
+
+        if (!choice.equals("1") && !choice.equals("2")
+                && !choice.equals("3")) {
+            System.out.println("Invalid Signature Item selection.");
+            return;
+        }
+
+        String size = selectSize(scanner, false);
+        if (size.isEmpty()) return;
+
+        FoodItem food;
+
+        if (choice.equals("1")) {
+            food = new SignatureFufuEru(size);
+        } else if (choice.equals("2")) {
+            food = new SignaturePouletDG(size);
+        } else {
+            food = new SignatureRiceTomatoStew(size);
+        }
+
+        System.out.println("\n" + food.getName());
+        System.out.println("Included Ingredients: "
+                + food.getSignatureIngredients());
+
+        customizeSignatureToppings(scanner, menu, food);
+
+        System.out.print("Enter special instructions (or press Enter): ");
+        food.setSpecialOption(scanner.nextLine().trim());
+
+        order.addItem(food);
+
+        System.out.println("\nSignature Item added successfully!");
+        food.displayDetails();
+    }
+
+    // SIGNATURE TOPPINGS
+
+    public static void customizeSignatureToppings(
+            Scanner scanner, Menu menu, FoodItem food) {
+
+        boolean customizing = true;
+
+        while (customizing) {
+            System.out.println("\n===== CUSTOMIZE SIGNATURE ITEM =====");
+            System.out.println("1. Add Topping");
+            System.out.println("2. Remove Topping");
+            System.out.println("3. View Toppings");
+            System.out.println("4. Finish");
+
+            System.out.print("Select an option: ");
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equals("1")) {
+
+                menu.displayToppings();
+
+                System.out.println("\nEnter one or more topping names separated by commas.");
+                System.out.println("Capital letters do not matter.");
+                System.out.println("Example: extra meat, ONIONS, Chicken");
+                System.out.print("Enter topping name(s): ");
+
+                String answer = scanner.nextLine();
+
+                String[] toppingNames = answer.split(",");
 
                 for (String name : toppingNames) {
 
@@ -435,270 +480,72 @@ public class Main {
                     Topping topping = menu.findTopping(toppingName);
 
                     if (topping == null) {
-
-                        System.out.println(
-                                toppingName + " was not found. Please check the name.");
-
+                        System.out.println(toppingName + " was not found.");
+                    } else if (hasTopping(food, topping.getName())) {
+                        System.out.println(topping.getName() + " is already selected.");
                     } else {
+                        food.addTopping(topping);
 
-                        boolean alreadySelected = false;
+                        int sizeNumber = getSizeNumber(food.getSize());
+                        double price = topping.getPrice(sizeNumber);
 
-                        for (Topping selected : food.getSelectedToppings()) {
-
-                            if (selected.getName().equalsIgnoreCase(
-                                    topping.getName())) {
-
-                                alreadySelected = true;
-                                break;
-                            }
-                        }
-
-                        if (alreadySelected) {
-
-                            System.out.println(
-                                    topping.getName() + " is already selected.");
-
-                        } else {
-
-                            food.addTopping(topping);
-
-                            double toppingPrice =
-                                    topping.getPrice(sizeNumber);
-
-                            System.out.println(
-                                    topping.getName() + " added successfully!");
-
-                            if (topping.isPremium()) {
-
-                                System.out.printf(
-                                        "Additional cost: $%.2f%n",
-                                        toppingPrice);
-
-                            } else {
-
-                                System.out.println(
-                                        "Additional cost: Free");
-                            }
-                        }
+                        System.out.println(topping.getName() + " added!");
+                        System.out.printf("Additional cost: $%.2f%n", price);
                     }
                 }
-
-                System.out.printf(
-                        "Current food total: $%.2f%n",
-                        food.calculatePrice());
-            }
-        }
-
-        // CUSTOMER CONDIMENT CUSTOMIZATION
-
-        System.out.println("\n===== CONDIMENT CUSTOMIZATION =====");
-
-        menu.displayCondiments();
-
-        System.out.println("\nEnter condiment names separated by commas.");
-        System.out.println("Example: House Pepper Sauce, Garlic Sauce");
-        System.out.println("You can also use shorter names like Pepper or Garlic.");
-        System.out.println("Enter 0 when finished.");
-
-        boolean selectingCondiments = true;
-        ArrayList<String> selectedCondiments = new ArrayList<>();
-
-        while (selectingCondiments) {
-
-            System.out.print("\nSelect condiment(s): ");
-            String condimentInput = scanner.nextLine().trim();
-
-            if (condimentInput.equals("0")) {
-
-                selectingCondiments = false;
-
-            } else {
-
-                String[] condimentNames = condimentInput.split(",");
-
-                for (String name : condimentNames) {
-
-                    String condimentName = name.trim();
-
-                    if (condimentName.isEmpty()) {
-                        continue;
-                    }
-
-                    String officialCondiment =
-                            menu.findCondiment(condimentName);
-
-                    if (officialCondiment != null) {
-
-                        boolean alreadySelected = false;
-
-                        for (String selected : selectedCondiments) {
-
-                            if (selected.equalsIgnoreCase(officialCondiment)) {
-                                alreadySelected = true;
-                                break;
-                            }
-                        }
-
-                        if (alreadySelected) {
-
-                            System.out.println(
-                                    officialCondiment + " is already selected.");
-
-                        } else {
-
-                            selectedCondiments.add(officialCondiment);
-
-                            System.out.println(
-                                    officialCondiment + " added successfully!");
-                        }
-
-                    } else {
-
-                        System.out.println(
-                                condimentName
-                                        + " is not available. Please check the name.");
-                    }
-                }
-
-                if (!selectedCondiments.isEmpty()) {
-
-                    System.out.println(
-                            "Selected condiments: "
-                                    + String.join(", ", selectedCondiments));
-                }
-            }
-        }
-
-        food.setCondiments(String.join(", ", selectedCondiments));
-
-        // CUSTOMER INCLUDED SIDE CUSTOMIZATION
-
-        selectIncludedSides(scanner, food);
-
-        // CUSTOMER SPECIAL INSTRUCTIONS
-
-        System.out.println("\n===== SPECIAL INSTRUCTIONS =====");
-        System.out.println(
-                "Examples: No onions, Extra spicy, Sauce on the side.");
-        System.out.println(
-                "Press Enter if you have no special instructions.");
-
-        System.out.print("Enter special instructions: ");
-        String specialInstructions = scanner.nextLine().trim();
-
-        food.setSpecialOption(specialInstructions);
-
-        // ADD FOOD TO ORDER
-
-        order.addItem(food);
-
-        System.out.println("\nFood added successfully!");
-        System.out.println("Meal: " + mealName);
-        System.out.println("Category: " + categoryName);
-        System.out.println("Size: " + size);
-
-        if (!food.getOptionalAccompaniment().isEmpty()) {
-
-            System.out.println(
-                    "Optional Accompaniment: "
-                            + food.getOptionalAccompaniment());
-        }
-
-        if (!selectedCondiments.isEmpty()) {
-
-            System.out.println(
-                    "Condiments: " + food.getCondiments());
-
-        } else {
-
-            System.out.println("Condiments: None");
-        }
-
-        System.out.println("Included Sides:");
-
-        if (food.getIncludedSides().isEmpty()) {
-
-            System.out.println("- None");
-
-        } else {
-
-            for (String side : food.getIncludedSides()) {
-                System.out.println("- " + side);
-            }
-        }
-
-        if (food.getSpecialOption().isEmpty()) {
-
-            System.out.println("Special Instructions: None");
-
-        } else {
-
-            System.out.println(
-                    "Special Instructions: " + food.getSpecialOption());
-        }
-
-        System.out.printf(
-                "Total Food Price: $%.2f%n",
-                food.calculatePrice());
-    }
-
-    // CUSTOMER INCLUDED SIDE SELECTION
-
-    public static void selectIncludedSides(
-            Scanner scanner, FoodItem food) {
-
-        System.out.println("\n===== INCLUDED SIDES =====");
-
-        System.out.println("1. Boiled Plantains");
-        System.out.println("2. Boiled Yams");
-        System.out.println("3. Fermented Cassava");
-        System.out.println("4. Water Fufu");
-        System.out.println("0. Finish Selecting Sides");
-
-        boolean selectingSides = true;
-
-        while (selectingSides) {
-
-            System.out.print("\nSelect an included side: ");
-            String choice = scanner.nextLine().trim();
-
-            String sideName = "";
-
-            if (choice.equals("1")) {
-                sideName = "Boiled Plantains";
 
             } else if (choice.equals("2")) {
-                sideName = "Boiled Yams";
+
+                if (food.getSelectedToppings().isEmpty()) {
+                    System.out.println("No toppings to remove.");
+                } else {
+                    System.out.println("\n===== SELECTED TOPPINGS =====");
+
+                    for (Topping topping : food.getSelectedToppings()) {
+                        System.out.println("- " + topping.getName());
+                    }
+
+                    System.out.print("Enter topping name to remove: ");
+                    String name = scanner.nextLine().trim();
+
+                    Topping remove = null;
+
+                    for (Topping topping : food.getSelectedToppings()) {
+                        if (topping.getName().equalsIgnoreCase(name)) {
+                            remove = topping;
+                            break;
+                        }
+                    }
+
+                    if (remove != null) {
+                        food.removeTopping(remove);
+                        System.out.println(remove.getName() + " removed!");
+                    } else {
+                        System.out.println("Topping not found in this order.");
+                    }
+                }
 
             } else if (choice.equals("3")) {
-                sideName = "Fermented Cassava";
+
+                if (food.getSelectedToppings().isEmpty()) {
+                    System.out.println("No additional toppings selected.");
+                } else {
+                    System.out.println("\n===== SELECTED TOPPINGS =====");
+
+                    for (Topping topping : food.getSelectedToppings()) {
+                        System.out.println("- " + topping.getName());
+                    }
+                }
 
             } else if (choice.equals("4")) {
-                sideName = "Water Fufu";
-
-            } else if (choice.equals("0")) {
-                selectingSides = false;
+                customizing = false;
 
             } else {
-                System.out.println(
-                        "Invalid selection. Please try again.");
+                System.out.println("Invalid selection.");
             }
 
-            if (!sideName.isEmpty()) {
-
-                int previousSize = food.getIncludedSides().size();
-
-                food.addIncludedSide(sideName);
-
-                if (food.getIncludedSides().size() > previousSize) {
-
-                    System.out.println(sideName + " added successfully!");
-                    System.out.println("Additional cost: Free");
-
-                } else {
-
-                    System.out.println(sideName + " is already selected.");
-                }
+            if (customizing) {
+                System.out.printf("Current total: $%.2f%n", food.calculatePrice());
             }
         }
     }
@@ -709,80 +556,36 @@ public class Main {
             Scanner scanner, Menu menu, Order order) {
 
         System.out.println("\n===== ADD DRINK =====");
+        menu.displayDrinks();
+        System.out.println("0. Back");
+        System.out.print("Select a drink: ");
 
-        String drinkName = "";
+        String choice = scanner.nextLine().trim();
 
-        while (drinkName.isEmpty()) {
+        if (choice.equals("0")) return;
 
-            menu.displayDrinks();
+        String[] drinks = {"Palm Wine", "Foléré", "Ginger Juice"};
 
-            System.out.println("0. Back to New Order Menu");
-            System.out.print("\nSelect a drink: ");
+        try {
+            int number = Integer.parseInt(choice);
 
-            String drinkChoice = scanner.nextLine().trim();
-
-            if (drinkChoice.equals("1")) {
-                drinkName = "Palm Wine";
-
-            } else if (drinkChoice.equals("2")) {
-                drinkName = "Foléré";
-
-            } else if (drinkChoice.equals("3")) {
-                drinkName = "Ginger Juice";
-
-            } else if (drinkChoice.equals("0")) {
-                System.out.println("Returning to New Order Menu...");
+            if (number < 1 || number > drinks.length) {
+                System.out.println("Invalid drink selection.");
                 return;
-
-            } else {
-                System.out.println(
-                        "Invalid drink selection. Please try again.");
             }
+
+            String size = selectSize(scanner, true);
+            if (size.isEmpty()) return;
+
+            Drink drink = new Drink(drinks[number - 1], size);
+            order.addItem(drink);
+
+            System.out.println("Drink added successfully!");
+            System.out.printf("Price: $%.2f%n", drink.calculatePrice());
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid drink selection.");
         }
-
-        String size = "";
-
-        while (size.isEmpty()) {
-
-            System.out.println("\n===== SELECT DRINK SIZE =====");
-            System.out.println("1. Small - $2.00");
-            System.out.println("2. Medium - $2.50");
-            System.out.println("3. Large - $3.00");
-            System.out.println("0. Cancel Drink");
-
-            System.out.print("Select a size: ");
-            String sizeChoice = scanner.nextLine().trim();
-
-            if (sizeChoice.equals("1")) {
-                size = "Small";
-
-            } else if (sizeChoice.equals("2")) {
-                size = "Medium";
-
-            } else if (sizeChoice.equals("3")) {
-                size = "Large";
-
-            } else if (sizeChoice.equals("0")) {
-                System.out.println("Drink selection cancelled.");
-                return;
-
-            } else {
-                System.out.println(
-                        "Invalid drink size. Please try again.");
-            }
-        }
-
-        Drink drink = new Drink(drinkName, size);
-
-        order.addItem(drink);
-
-        System.out.println("\nDrink added successfully!");
-        System.out.println("Drink: " + drinkName);
-        System.out.println("Size: " + size);
-
-        System.out.printf(
-                "Price: $%.2f%n",
-                drink.calculatePrice());
     }
 
     // ADD MAIN SIDE
@@ -791,44 +594,29 @@ public class Main {
             Scanner scanner, Menu menu, Order order) {
 
         System.out.println("\n===== ADD MAIN SIDE =====");
+        menu.displaySides();
+        System.out.println("0. Back");
+        System.out.print("Select a side: ");
+
+        String choice = scanner.nextLine().trim();
+
+        if (choice.equals("0")) return;
 
         String sideName = "";
 
-        while (sideName.isEmpty()) {
+        if (choice.equals("1")) sideName = "White Rice";
+        else if (choice.equals("2")) sideName = "Fried Plantains";
 
-            menu.displaySides();
-
-            System.out.println("0. Back to New Order Menu");
-            System.out.print("\nSelect a side: ");
-
-            String sideChoice = scanner.nextLine().trim();
-
-            if (sideChoice.equals("1")) {
-                sideName = "White Rice";
-
-            } else if (sideChoice.equals("2")) {
-                sideName = "Fried Plantains";
-
-            } else if (sideChoice.equals("0")) {
-                System.out.println("Returning to New Order Menu...");
-                return;
-
-            } else {
-                System.out.println(
-                        "Invalid side selection. Please try again.");
-            }
+        if (sideName.isEmpty()) {
+            System.out.println("Invalid side selection.");
+            return;
         }
 
         Side side = new Side(sideName);
-
         order.addItem(side);
 
-        System.out.println("\nMain side added successfully!");
-        System.out.println("Side: " + sideName);
-
-        System.out.printf(
-                "Price: $%.2f%n",
-                side.calculatePrice());
+        System.out.println("Main side added successfully!");
+        System.out.printf("Price: $%.2f%n", side.calculatePrice());
     }
 
     // REMOVE ITEM
@@ -836,55 +624,32 @@ public class Main {
     public static void removeItem(
             Scanner scanner, Order order) {
 
-        boolean removing = true;
+        ArrayList<MenuItem> items = order.getItems();
 
-        while (removing) {
+        if (items.isEmpty()) {
+            System.out.println("There are no items to remove.");
+            return;
+        }
 
-            ArrayList<MenuItem> items = order.getItems();
+        order.displayOrder();
 
-            if (items.isEmpty()) {
+        System.out.print("Enter item number to remove (0 to cancel): ");
+        String choice = scanner.nextLine().trim();
 
-                System.out.println("\nThere are no items to remove.");
-                return;
-            }
+        try {
+            int number = Integer.parseInt(choice);
 
-            order.displayOrder();
+            if (number == 0) return;
 
-            System.out.println("0. Cancel");
-            System.out.print("\nEnter the item number to remove: ");
-
-            String choice = scanner.nextLine().trim();
-
-            if (choice.equals("0")) {
-
-                System.out.println("Remove item cancelled.");
-                removing = false;
-
+            if (number >= 1 && number <= items.size()) {
+                order.removeItem(number - 1);
+                System.out.println("Item removed successfully!");
             } else {
-
-                try {
-
-                    int itemNumber = Integer.parseInt(choice);
-
-                    if (itemNumber >= 1 && itemNumber <= items.size()) {
-
-                        order.removeItem(itemNumber - 1);
-
-                        System.out.println("Item removed successfully!");
-                        removing = false;
-
-                    } else {
-
-                        System.out.println(
-                                "Invalid item number. Please try again.");
-                    }
-
-                } catch (NumberFormatException e) {
-
-                    System.out.println(
-                            "Invalid entry. Please enter a number.");
-                }
+                System.out.println("Invalid item number.");
             }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.");
         }
     }
 }

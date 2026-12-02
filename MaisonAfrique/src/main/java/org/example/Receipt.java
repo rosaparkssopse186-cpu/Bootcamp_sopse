@@ -57,6 +57,13 @@ public class Receipt {
                     writer.write("Category: " + food.getFoodCategory() + "\n");
                     writer.write("Size: " + food.getSize() + "\n");
 
+                    if (food.getSignatureIngredients() != null
+                            && !food.getSignatureIngredients().isEmpty()) {
+
+                        writer.write("Included Signature Ingredients: "
+                                + food.getSignatureIngredients() + "\n");
+                    }
+
                     if (!food.getOptionalAccompaniment().isEmpty()) {
                         writer.write("Optional Accompaniment: "
                                 + food.getOptionalAccompaniment() + "\n");
@@ -91,7 +98,6 @@ public class Receipt {
                         }
                     }
 
-                    // Save customer special instructions
                     String instructions = food.getSpecialOption();
 
                     if (instructions == null || instructions.isEmpty()) {
