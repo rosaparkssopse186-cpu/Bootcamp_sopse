@@ -1,0 +1,27 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/2/2026
+Purchase Time: 01:43 AM
+
+========== ORDER DETAILS ==========
+
+Food: Poisson Braisé (Grilled Fish)
+Category: Grilled & Barbecue
+Size: Large
+Toppings:
+- Onions
+- Carrots
+Condiments: Green Pepper Sauce, Hot Pepper Sauce
+Included Sides:
+- Fermented Cassava
+Price: $20.00
+
+----------------------------------
+TOTAL: $20.00
+
+==================================
+       Thank you for visiting!
+==================================

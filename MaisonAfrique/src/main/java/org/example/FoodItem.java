@@ -10,7 +10,7 @@ public class FoodItem extends MenuItem {
     private double basePrice;
     private ArrayList<Topping> selectedToppings;
     private String condiments;
-    private String includedSide;
+    private ArrayList<String> includedSides;
     private String optionalAccompaniment;
     private String specialOption;
 
@@ -21,7 +21,7 @@ public class FoodItem extends MenuItem {
         this.size = size;
         this.selectedToppings = new ArrayList<>();
         this.condiments = "";
-        this.includedSide = "";
+        this.includedSides = new ArrayList<>();
         this.optionalAccompaniment = "";
         this.specialOption = "";
 
@@ -52,8 +52,14 @@ public class FoodItem extends MenuItem {
         return condiments;
     }
 
-    public void setIncludedSide(String includedSide) {
-        this.includedSide = includedSide;
+    public void addIncludedSide(String side) {
+        if (!includedSides.contains(side)) {
+            includedSides.add(side);
+        }
+    }
+
+    public ArrayList<String> getIncludedSides() {
+        return new ArrayList<>(includedSides);
     }
 
     public void setOptionalAccompaniment(String optionalAccompaniment) {
@@ -100,13 +106,25 @@ public class FoodItem extends MenuItem {
         System.out.println("Size: " + size);
         System.out.println("Selected Toppings:");
 
-        for (Topping topping : selectedToppings) {
-            System.out.println("- " + topping.getName());
+        if (selectedToppings.isEmpty()) {
+            System.out.println("- None");
+        } else {
+            for (Topping topping : selectedToppings) {
+                System.out.println("- " + topping.getName());
+            }
         }
 
         System.out.println("Condiments: " + condiments);
-        System.out.println("Included Side: " + includedSide);
-        System.out.println("Optional Accompaniment: " + optionalAccompaniment);
+        System.out.println("Included Sides:");
+
+        if (includedSides.isEmpty()) {
+            System.out.println("- None");
+        } else {
+            for (String side : includedSides) {
+                System.out.println("- " + side);
+            }
+        }
+
         System.out.println("Total: $" + calculatePrice());
     }
 }

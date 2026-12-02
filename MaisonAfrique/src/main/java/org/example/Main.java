@@ -1,4 +1,3 @@
-
 package org.example;
 
 import java.util.Scanner;
@@ -166,14 +165,12 @@ public class Main {
 
             } else if (choice.equals("3")) {
 
-                System.out.println(
-                        "\n==================================");
+                System.out.println("\n==================================");
                 System.out.println(
                         "  Thank you for visiting Maison D'Afrique!");
                 System.out.println(
                         "  We hope to see you again soon.");
-                System.out.println(
-                        "==================================");
+                System.out.println("==================================");
 
                 running = false;
 
@@ -302,8 +299,7 @@ public class Main {
             return;
         }
 
-        FoodItem food = new FoodItem(
-                mealName, categoryName, size);
+        FoodItem food = new FoodItem(mealName, categoryName, size);
 
         // CUSTOMER TOPPING CUSTOMIZATION
 
@@ -320,7 +316,7 @@ public class Main {
         while (selectingToppings) {
 
             System.out.print("\nSelect topping(s): ");
-            String toppingInput = scanner.nextLine();
+            String toppingInput = scanner.nextLine().trim();
 
             if (toppingInput.equals("0")) {
 
@@ -403,6 +399,8 @@ public class Main {
 
         System.out.println("\nEnter condiment names separated by commas.");
         System.out.println("Example: House Pepper Sauce, Garlic Sauce");
+        System.out.println("You can also use shorter names like Pepper or Garlic.");
+        System.out.println("Enter 0 when finished.");
 
         boolean selectingCondiments = true;
         ArrayList<String> selectedCondiments = new ArrayList<>();
@@ -410,7 +408,7 @@ public class Main {
         while (selectingCondiments) {
 
             System.out.print("\nSelect condiment(s): ");
-            String condimentInput = scanner.nextLine();
+            String condimentInput = scanner.nextLine().trim();
 
             if (condimentInput.equals("0")) {
 
@@ -428,13 +426,16 @@ public class Main {
                         continue;
                     }
 
-                    if (menu.isValidCondiment(condimentName)) {
+                    String officialCondiment =
+                            menu.findCondiment(condimentName);
+
+                    if (officialCondiment != null) {
 
                         boolean alreadySelected = false;
 
                         for (String selected : selectedCondiments) {
 
-                            if (selected.equalsIgnoreCase(condimentName)) {
+                            if (selected.equalsIgnoreCase(officialCondiment)) {
                                 alreadySelected = true;
                                 break;
                             }
@@ -443,32 +444,38 @@ public class Main {
                         if (alreadySelected) {
 
                             System.out.println(
-                                    condimentName + " is already selected.");
+                                    officialCondiment + " is already selected.");
 
                         } else {
 
-                            selectedCondiments.add(condimentName);
+                            selectedCondiments.add(officialCondiment);
 
                             System.out.println(
-                                    condimentName + " added successfully!");
+                                    officialCondiment + " added successfully!");
                         }
 
                     } else {
 
                         System.out.println(
-                                condimentName + " is not available. Please check the name.");
+                                condimentName
+                                        + " is not available. Please check the name.");
                     }
                 }
 
                 if (!selectedCondiments.isEmpty()) {
 
                     System.out.println(
-                            "Selected condiments: " + String.join(", ", selectedCondiments));
+                            "Selected condiments: "
+                                    + String.join(", ", selectedCondiments));
                 }
             }
         }
 
         food.setCondiments(String.join(", ", selectedCondiments));
+
+        // CUSTOMER INCLUDED SIDE CUSTOMIZATION
+
+        selectIncludedSides(scanner, food);
 
         order.addItem(food);
 
@@ -484,9 +491,79 @@ public class Main {
             System.out.println("Condiments: None");
         }
 
+        System.out.println("Included Sides:");
+
+        if (food.getIncludedSides().isEmpty()) {
+            System.out.println("- None");
+        } else {
+            for (String side : food.getIncludedSides()) {
+                System.out.println("- " + side);
+            }
+        }
+
         System.out.printf(
                 "Total Food Price: $%.2f%n",
                 food.calculatePrice());
+    }
+
+    // CUSTOMER INCLUDED SIDE SELECTION
+
+    public static void selectIncludedSides(
+            Scanner scanner, FoodItem food) {
+
+        System.out.println("\n===== INCLUDED SIDES =====");
+
+        System.out.println("1. Boiled Plantains");
+        System.out.println("2. Boiled Yams");
+        System.out.println("3. Fermented Cassava");
+        System.out.println("4. Water Fufu");
+        System.out.println("0. Finish Selecting Sides");
+
+        boolean selectingSides = true;
+
+        while (selectingSides) {
+
+            System.out.print("\nSelect an included side: ");
+            String choice = scanner.nextLine();
+
+            String sideName = "";
+
+            if (choice.equals("1")) {
+                sideName = "Boiled Plantains";
+
+            } else if (choice.equals("2")) {
+                sideName = "Boiled Yams";
+
+            } else if (choice.equals("3")) {
+                sideName = "Fermented Cassava";
+
+            } else if (choice.equals("4")) {
+                sideName = "Water Fufu";
+
+            } else if (choice.equals("0")) {
+                selectingSides = false;
+
+            } else {
+                System.out.println("Invalid selection. Please try again.");
+            }
+
+            if (!sideName.isEmpty()) {
+
+                int previousSize = food.getIncludedSides().size();
+
+                food.addIncludedSide(sideName);
+
+                if (food.getIncludedSides().size() > previousSize) {
+
+                    System.out.println(sideName + " added successfully!");
+                    System.out.println("Additional cost: Free");
+
+                } else {
+
+                    System.out.println(sideName + " is already selected.");
+                }
+            }
+        }
     }
 
     // ADD DRINK

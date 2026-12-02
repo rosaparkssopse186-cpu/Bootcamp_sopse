@@ -88,24 +88,49 @@ public class Menu {
         System.out.println("Enter 0 when finished or if you do not want any.");
     }
 
-    public boolean isValidCondiment(String condiment) {
+    public String findCondiment(String name) {
 
-        String[] condiments = {
-                "House Pepper Sauce",
-                "Hot Pepper Sauce",
-                "Mild Pepper Sauce",
-                "Garlic Sauce",
-                "Green Pepper Sauce",
-                "House Special Sauce"
-        };
+        String choice = name.trim().toLowerCase();
 
-        for (String name : condiments) {
-            if (name.equalsIgnoreCase(condiment.trim())) {
-                return true;
-            }
+        if (choice.equals("house pepper sauce")
+                || choice.equals("house pepper")
+                || choice.equals("house sauce")
+                || choice.equals("pepper")) {
+            return "House Pepper Sauce";
         }
 
-        return false;
+        if (choice.equals("hot pepper sauce")
+                || choice.equals("hot pepper")
+                || choice.equals("hot")) {
+            return "Hot Pepper Sauce";
+        }
+
+        if (choice.equals("mild pepper sauce")
+                || choice.equals("mild pepper")) {
+            return "Mild Pepper Sauce";
+        }
+
+        if (choice.equals("garlic sauce")
+                || choice.equals("garlic")) {
+            return "Garlic Sauce";
+        }
+
+        if (choice.equals("green pepper sauce")
+                || choice.equals("green pepper")) {
+            return "Green Pepper Sauce";
+        }
+
+        if (choice.equals("house special sauce")
+                || choice.equals("special sauce")
+                || choice.equals("special")) {
+            return "House Special Sauce";
+        }
+
+        return null;
+    }
+
+    public boolean isValidCondiment(String condiment) {
+        return findCondiment(condiment) != null;
     }
 
     public void loadToppingsFromFile() {
@@ -128,19 +153,19 @@ public class Menu {
                 String[] parts = line.split("\\|");
 
                 if (parts.length == 5) {
-                    String name = parts[0];
+                    String name = parts[0].trim();
 
                     boolean isPremium =
-                            Boolean.parseBoolean(parts[1]);
+                            Boolean.parseBoolean(parts[1].trim());
 
                     double smallPrice =
-                            Double.parseDouble(parts[2]);
+                            Double.parseDouble(parts[2].trim());
 
                     double mediumPrice =
-                            Double.parseDouble(parts[3]);
+                            Double.parseDouble(parts[3].trim());
 
                     double largePrice =
-                            Double.parseDouble(parts[4]);
+                            Double.parseDouble(parts[4].trim());
 
                     Topping topping = new Topping(
                             name,
@@ -165,12 +190,43 @@ public class Menu {
 
     public Topping findTopping(String name) {
 
+        String choice = normalizeName(name);
+
         for (Topping topping : toppings) {
-            if (topping.getName().equalsIgnoreCase(name)) {
+
+            String menuName = normalizeName(topping.getName());
+
+            if (menuName.equals(choice)) {
+                return topping;
+            }
+
+            // Accept singular and plural names.
+            if (menuName.equals(choice + "s")
+                    || choice.equals(menuName + "s")) {
+                return topping;
+            }
+
+            // Handle common plural endings such as berries.
+            if (menuName.endsWith("ies")
+                    && menuName.substring(0, menuName.length() - 3)
+                    .concat("y").equals(choice)) {
+                return topping;
+            }
+
+            if (choice.endsWith("ies")
+                    && choice.substring(0, choice.length() - 3)
+                    .concat("y").equals(menuName)) {
                 return topping;
             }
         }
 
         return null;
+    }
+
+    private String normalizeName(String name) {
+
+        return name.trim()
+                .toLowerCase()
+                .replaceAll("\\s+", " ");
     }
 }

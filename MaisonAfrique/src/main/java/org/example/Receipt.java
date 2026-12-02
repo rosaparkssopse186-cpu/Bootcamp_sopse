@@ -1,3 +1,4 @@
+
 package org.example;
 
 import java.io.File;
@@ -32,6 +33,7 @@ public class Receipt {
         String fileName = createFileName();
 
         try {
+
             FileWriter writer = new FileWriter(
                     new File(folder, fileName));
 
@@ -47,16 +49,52 @@ public class Receipt {
 
             for (MenuItem item : order.getItems()) {
 
-                writer.write(item.getName() + "\n");
-
                 if (item instanceof FoodItem) {
-                    FoodItem food = (FoodItem) item;
-                    writer.write("Size: " + food.getSize() + "\n");
-                }
 
-                if (item instanceof Drink) {
+                    FoodItem food = (FoodItem) item;
+
+                    writer.write("Food: " + food.getName() + "\n");
+                    writer.write("Category: " + food.getFoodCategory() + "\n");
+                    writer.write("Size: " + food.getSize() + "\n");
+
+                    writer.write("Toppings:\n");
+
+                    if (food.getSelectedToppings().isEmpty()) {
+                        writer.write("- None\n");
+                    } else {
+                        for (Topping topping : food.getSelectedToppings()) {
+                            writer.write("- " + topping.getName() + "\n");
+                        }
+                    }
+
+                    writer.write("Condiments: ");
+
+                    if (food.getCondiments().isEmpty()) {
+                        writer.write("None\n");
+                    } else {
+                        writer.write(food.getCondiments() + "\n");
+                    }
+
+                    writer.write("Included Sides:\n");
+
+                    if (food.getIncludedSides().isEmpty()) {
+                        writer.write("- None\n");
+                    } else {
+                        for (String side : food.getIncludedSides()) {
+                            writer.write("- " + side + "\n");
+                        }
+                    }
+
+                } else if (item instanceof Drink) {
+
                     Drink drink = (Drink) item;
+
+                    writer.write("Drink: " + drink.getName() + "\n");
                     writer.write("Size: " + drink.getSize() + "\n");
+
+                } else if (item instanceof Side) {
+
+                    writer.write("Side: " + item.getName() + "\n");
                 }
 
                 writer.write(String.format("Price: $%.2f%n",
@@ -80,6 +118,7 @@ public class Receipt {
             System.out.println("Purchase Time: " + now.format(timeFormatter));
 
         } catch (IOException e) {
+
             System.out.println("Error saving receipt: " + e.getMessage());
         }
     }

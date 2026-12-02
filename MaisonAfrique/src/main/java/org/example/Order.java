@@ -34,16 +34,66 @@ public class Order {
     }
 
     public void displayOrder() {
+
         System.out.println("\n===== MAISON D'AFRIQUE ORDER =====");
 
         if (items.isEmpty()) {
+
             System.out.println("Your order is empty.");
+
         } else {
+
             for (int i = 0; i < items.size(); i++) {
+
+                MenuItem item = items.get(i);
+
                 System.out.println("\nItem " + (i + 1));
-                System.out.println(items.get(i).getName());
+
+                if (item instanceof FoodItem) {
+
+                    FoodItem food = (FoodItem) item;
+
+                    System.out.println("Food: " + food.getName());
+                    System.out.println("Category: " + food.getFoodCategory());
+                    System.out.println("Size: " + food.getSize());
+
+                    System.out.println("Toppings:");
+
+                    if (food.getSelectedToppings().isEmpty()) {
+                        System.out.println("- None");
+                    } else {
+                        for (Topping topping : food.getSelectedToppings()) {
+                            System.out.println("- " + topping.getName());
+                        }
+                    }
+
+                    System.out.println("Condiments: " +
+                            food.getCondiments());
+
+                    System.out.println("Included Sides:");
+
+                    if (food.getIncludedSides().isEmpty()) {
+                        System.out.println("- None");
+                    } else {
+                        for (String side : food.getIncludedSides()) {
+                            System.out.println("- " + side);
+                        }
+                    }
+
+                } else if (item instanceof Drink) {
+
+                    Drink drink = (Drink) item;
+
+                    System.out.println("Drink: " + drink.getName());
+                    System.out.println("Size: " + drink.getSize());
+
+                } else if (item instanceof Side) {
+
+                    System.out.println("Side: " + item.getName());
+                }
+
                 System.out.printf("Price: $%.2f%n",
-                        items.get(i).calculatePrice());
+                        item.calculatePrice());
             }
         }
 
@@ -52,10 +102,12 @@ public class Order {
     }
 
     public boolean isValid() {
+
         boolean hasFood = false;
         boolean hasDrinkOrSide = false;
 
         for (MenuItem item : items) {
+
             if (item instanceof FoodItem) {
                 hasFood = true;
             }
