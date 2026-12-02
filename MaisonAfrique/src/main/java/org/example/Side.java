@@ -10,8 +10,10 @@ public class Side extends MenuItem {
 
         if (sideName.equalsIgnoreCase("White Rice")) {
             price = 5.00;
-        } else if (sideName.equalsIgnoreCase("Puff-Puff")) {
-            price = 3.00;
+
+        } else if (sideName.equalsIgnoreCase("Fried Plantains")) {
+            price = 4.00;
+
         } else {
             throw new IllegalArgumentException("Invalid side selection.");
         }

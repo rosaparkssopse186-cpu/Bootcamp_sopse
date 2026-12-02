@@ -565,7 +565,7 @@ public class Main {
         if (sideChoice.equals("1")) {
             sideName = "White Rice";
         } else if (sideChoice.equals("2")) {
-            sideName = "Puff-Puff";
+            sideName = "Fried Plantains";
         } else {
             System.out.println("Invalid side selection.");
             return;

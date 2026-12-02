@@ -1,3 +1,4 @@
+
 package org.example;
 
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public class Menu {
     public void displaySides() {
         System.out.println("\n===== MAIN SIDES =====");
         System.out.println("1. White Rice - $5.00");
-        System.out.println("2. Puff-Puff - $3.00");
+        System.out.println("2. Fried Plantains - $4.00");
     }
 
     public void displayToppings() {
