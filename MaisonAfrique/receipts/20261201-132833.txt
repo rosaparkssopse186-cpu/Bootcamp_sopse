@@ -1,0 +1,24 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Date: December 01, 2026
+Time: 01:28 PM
+
+========== ORDER DETAILS ==========
+
+Suya
+Size: Large
+Price: $20.00
+
+Ginger Juice
+Size: Medium
+Price: $2.50
+
+----------------------------------
+TOTAL: $22.50
+
+==================================
+       Thank you for visiting!
+==================================
