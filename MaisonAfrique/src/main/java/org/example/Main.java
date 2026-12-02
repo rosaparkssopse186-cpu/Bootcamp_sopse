@@ -270,7 +270,7 @@ public class Main {
             }
         }
 
-        // REPEAT MEAL SELECTION UNTIL VALID
+        // MEAL SELECTION
 
         String mealName = "";
 
@@ -327,7 +327,7 @@ public class Main {
             }
         }
 
-        // SELECT FOOD SIZE WITH VALIDATION
+        // SELECT FOOD SIZE
 
         String size = "";
         int sizeNumber = 0;
@@ -575,6 +575,21 @@ public class Main {
 
         selectIncludedSides(scanner, food);
 
+        // CUSTOMER SPECIAL INSTRUCTIONS
+
+        System.out.println("\n===== SPECIAL INSTRUCTIONS =====");
+        System.out.println(
+                "Examples: No onions, Extra spicy, Sauce on the side.");
+        System.out.println(
+                "Press Enter if you have no special instructions.");
+
+        System.out.print("Enter special instructions: ");
+        String specialInstructions = scanner.nextLine().trim();
+
+        food.setSpecialOption(specialInstructions);
+
+        // ADD FOOD TO ORDER
+
         order.addItem(food);
 
         System.out.println("\nFood added successfully!");
@@ -610,6 +625,16 @@ public class Main {
             for (String side : food.getIncludedSides()) {
                 System.out.println("- " + side);
             }
+        }
+
+        if (food.getSpecialOption().isEmpty()) {
+
+            System.out.println("Special Instructions: None");
+
+        } else {
+
+            System.out.println(
+                    "Special Instructions: " + food.getSpecialOption());
         }
 
         System.out.printf(

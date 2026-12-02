@@ -1,0 +1,27 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/2/2026
+Purchase Time: 11:25 AM
+
+========== ORDER DETAILS ==========
+
+Food: Suya
+Category: Street Food
+Size: Medium
+Toppings:
+- None
+Condiments: None
+Included Sides:
+- None
+Special Instructions: Enter Extra spicy, sauce on the side
+Price: $15.00
+
+----------------------------------
+TOTAL: $15.00
+
+==================================
+       Thank you for visiting!
+==================================

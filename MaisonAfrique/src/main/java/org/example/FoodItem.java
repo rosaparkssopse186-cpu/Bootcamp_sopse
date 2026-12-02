@@ -71,7 +71,11 @@ public class FoodItem extends MenuItem {
     }
 
     public void setSpecialOption(String specialOption) {
-        this.specialOption = specialOption;
+        this.specialOption = specialOption == null ? "" : specialOption.trim();
+    }
+
+    public String getSpecialOption() {
+        return specialOption;
     }
 
     public String getFoodCategory() {
@@ -86,6 +90,7 @@ public class FoodItem extends MenuItem {
         return selectedToppings;
     }
 
+    @Override
     public double calculatePrice() {
         double total = basePrice;
 
@@ -108,6 +113,7 @@ public class FoodItem extends MenuItem {
         System.out.println("Food: " + getName());
         System.out.println("Category: " + foodCategory);
         System.out.println("Size: " + size);
+
         System.out.println("Selected Toppings:");
 
         if (selectedToppings.isEmpty()) {
@@ -119,6 +125,7 @@ public class FoodItem extends MenuItem {
         }
 
         System.out.println("Condiments: " + condiments);
+
         System.out.println("Included Sides:");
 
         if (includedSides.isEmpty()) {
@@ -127,6 +134,16 @@ public class FoodItem extends MenuItem {
             for (String side : includedSides) {
                 System.out.println("- " + side);
             }
+        }
+
+        if (!optionalAccompaniment.isEmpty()) {
+            System.out.println("Optional Accompaniment: " + optionalAccompaniment);
+        }
+
+        if (specialOption.isEmpty()) {
+            System.out.println("Special Instructions: None");
+        } else {
+            System.out.println("Special Instructions: " + specialOption);
         }
 
         System.out.println("Total: $" + calculatePrice());

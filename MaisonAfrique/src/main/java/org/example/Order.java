@@ -90,6 +90,15 @@ public class Order {
                         }
                     }
 
+                    // Display customer special instructions
+                    String instructions = food.getSpecialOption();
+
+                    if (instructions == null || instructions.isEmpty()) {
+                        System.out.println("Special Instructions: None");
+                    } else {
+                        System.out.println("Special Instructions: " + instructions);
+                    }
+
                 } else if (item instanceof Drink) {
 
                     Drink drink = (Drink) item;

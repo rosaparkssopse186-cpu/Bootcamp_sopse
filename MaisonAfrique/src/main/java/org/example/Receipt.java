@@ -91,6 +91,16 @@ public class Receipt {
                         }
                     }
 
+                    // Save customer special instructions
+                    String instructions = food.getSpecialOption();
+
+                    if (instructions == null || instructions.isEmpty()) {
+                        writer.write("Special Instructions: None\n");
+                    } else {
+                        writer.write("Special Instructions: "
+                                + instructions + "\n");
+                    }
+
                 } else if (item instanceof Drink) {
 
                     Drink drink = (Drink) item;
