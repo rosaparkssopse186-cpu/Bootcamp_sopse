@@ -1,0 +1,33 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/2/2026
+Purchase Time: 02:19 AM
+
+========== ORDER DETAILS ==========
+
+Food: Suya
+Category: Street Food
+Size: Medium
+Toppings:
+- Onions
+Condiments: House Pepper Sauce
+Included Sides:
+- None
+Price: $15.00
+
+Drink: Foléré
+Size: Medium
+Price: $2.50
+
+Side: Fried Plantains
+Price: $4.00
+
+----------------------------------
+TOTAL: $21.50
+
+==================================
+       Thank you for visiting!
+==================================

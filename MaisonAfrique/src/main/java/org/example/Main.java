@@ -1,6 +1,4 @@
-
 package org.example;
-
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -192,33 +190,50 @@ public class Main {
 
         System.out.println("\n===== ADD FOOD ITEM =====");
 
-        menu.displayFoodCategories();
-
-        System.out.print("\nSelect a food category: ");
-        String categoryChoice = scanner.nextLine();
-
         String categoryName = "";
-        int category;
+        int category = 0;
 
-        if (categoryChoice.equals("1")) {
-            category = 1;
-            categoryName = "Traditional Meals";
+        // Repeat category selection until a valid choice is entered.
 
-        } else if (categoryChoice.equals("2")) {
-            category = 2;
-            categoryName = "Street Food";
+        while (category == 0) {
 
-        } else if (categoryChoice.equals("3")) {
-            category = 3;
-            categoryName = "Grilled & Barbecue";
+            menu.displayFoodCategories();
 
-        } else if (categoryChoice.equals("4")) {
-            category = 4;
-            categoryName = "Soups & Stews";
+            System.out.println("0. Back to New Order Menu");
+            System.out.print("\nSelect a food category: ");
 
-        } else {
-            System.out.println("Invalid food category.");
-            return;
+            String categoryChoice = scanner.nextLine().trim();
+
+            if (categoryChoice.equals("1")) {
+
+                category = 1;
+                categoryName = "Traditional Meals";
+
+            } else if (categoryChoice.equals("2")) {
+
+                category = 2;
+                categoryName = "Street Food";
+
+            } else if (categoryChoice.equals("3")) {
+
+                category = 3;
+                categoryName = "Grilled & Barbecue";
+
+            } else if (categoryChoice.equals("4")) {
+
+                category = 4;
+                categoryName = "Soups & Stews";
+
+            } else if (categoryChoice.equals("0")) {
+
+                System.out.println("Returning to New Order Menu...");
+                return;
+
+            } else {
+
+                System.out.println(
+                        "Invalid food category. Please try again.");
+            }
         }
 
         menu.displayFoodItems(category);
@@ -284,18 +299,22 @@ public class Main {
         int sizeNumber;
 
         if (sizeChoice.equals("1")) {
+
             size = "Small";
             sizeNumber = 1;
 
         } else if (sizeChoice.equals("2")) {
+
             size = "Medium";
             sizeNumber = 2;
 
         } else if (sizeChoice.equals("3")) {
+
             size = "Large";
             sizeNumber = 3;
 
         } else {
+
             System.out.println("Invalid size selection.");
             return;
         }
@@ -519,23 +538,30 @@ public class Main {
         System.out.println("Size: " + size);
 
         if (!food.getOptionalAccompaniment().isEmpty()) {
+
             System.out.println(
                     "Optional Accompaniment: "
                             + food.getOptionalAccompaniment());
         }
 
         if (!selectedCondiments.isEmpty()) {
+
             System.out.println(
                     "Condiments: " + food.getCondiments());
+
         } else {
+
             System.out.println("Condiments: None");
         }
 
         System.out.println("Included Sides:");
 
         if (food.getIncludedSides().isEmpty()) {
+
             System.out.println("- None");
+
         } else {
+
             for (String side : food.getIncludedSides()) {
                 System.out.println("- " + side);
             }
@@ -622,10 +648,13 @@ public class Main {
 
         if (drinkChoice.equals("1")) {
             drinkName = "Palm Wine";
+
         } else if (drinkChoice.equals("2")) {
             drinkName = "Foléré";
+
         } else if (drinkChoice.equals("3")) {
             drinkName = "Ginger Juice";
+
         } else {
             System.out.println("Invalid drink selection.");
             return;
@@ -643,10 +672,13 @@ public class Main {
 
         if (sizeChoice.equals("1")) {
             size = "Small";
+
         } else if (sizeChoice.equals("2")) {
             size = "Medium";
+
         } else if (sizeChoice.equals("3")) {
             size = "Large";
+
         } else {
             System.out.println("Invalid drink size.");
             return;
@@ -681,8 +713,10 @@ public class Main {
 
         if (sideChoice.equals("1")) {
             sideName = "White Rice";
+
         } else if (sideChoice.equals("2")) {
             sideName = "Fried Plantains";
+
         } else {
             System.out.println("Invalid side selection.");
             return;
@@ -708,6 +742,7 @@ public class Main {
         ArrayList<MenuItem> items = order.getItems();
 
         if (items.isEmpty()) {
+
             System.out.println("\nThere are no items to remove.");
             return;
         }
@@ -725,7 +760,7 @@ public class Main {
 
                 order.removeItem(itemNumber - 1);
 
-                System.out.println("Item removed successfully.");
+                System.out.println("Item removed successfully!");
 
             } else {
 
