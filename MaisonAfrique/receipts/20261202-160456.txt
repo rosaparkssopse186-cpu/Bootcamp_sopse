@@ -1,0 +1,34 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/2/2026
+Purchase Time: 04:04 PM
+
+========== ORDER DETAILS ==========
+
+Food: Fufu Corn & Njama Njama
+Category: Traditional Meals
+Size: Medium
+Toppings:
+- Beef
+- Spinach
+- Avocado
+- Extra Meat
+Condiments: House Pepper Sauce, Green Pepper Sauce
+Included Sides:
+- Fufu Corn
+Special Instructions: no onions
+Price: $19.50
+
+Drink: Foléré
+Size: Medium
+Price: $2.50
+
+----------------------------------
+TOTAL: $22.00
+
+==================================
+       Thank you for visiting!
+==================================
