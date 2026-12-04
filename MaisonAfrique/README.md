@@ -153,6 +153,7 @@ The application is organized into nine main Java classes:
 | `Drink` | Represents drink selections. |
 | `Side` | Represents main side selections. |
 | `Topping` | Stores topping information and pricing. |
+|  Signature meal| Already made signature meals.|
 
 ## How to Run the Application
 

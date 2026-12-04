@@ -1,0 +1,29 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/4/2026
+Purchase Time: 10:07 AM
+
+========== ORDER DETAILS ==========
+
+Food: Signature Rice and Tomato Stew with Chicken
+Category: Signature Items
+Size: Large
+Included Signature Ingredients: Rice, Tomato Stew, and Chicken
+Toppings:
+- Chicken
+- Carrots
+Condiments: None
+Included Sides:
+- None
+Special Instructions: None
+Price: $23.00
+
+----------------------------------
+TOTAL: $23.00
+
+==================================
+       Thank you for visiting!
+==================================

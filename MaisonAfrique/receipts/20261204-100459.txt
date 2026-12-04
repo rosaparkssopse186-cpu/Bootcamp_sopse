@@ -1,0 +1,31 @@
+==================================
+          MAISON D'AFRIQUE
+          A Taste of Cameroon
+==================================
+
+Purchase Date: 12/4/2026
+Purchase Time: 10:04 AM
+
+========== ORDER DETAILS ==========
+
+Food: Eru & Water Fufu
+Category: Traditional Meals
+Size: Medium
+Toppings:
+- None
+Condiments: Hot Pepper Sauce
+Included Sides:
+- None
+Special Instructions: no onions
+Price: $15.00
+
+Drink: Foléré
+Size: Small
+Price: $2.00
+
+----------------------------------
+TOTAL: $17.00
+
+==================================
+       Thank you for visiting!
+==================================
