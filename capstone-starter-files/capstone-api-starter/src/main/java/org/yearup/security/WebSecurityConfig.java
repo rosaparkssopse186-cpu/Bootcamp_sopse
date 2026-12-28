@@ -68,6 +68,7 @@ public class WebSecurityConfig {
                                 "/v3/api-docs/**"
                         ).permitAll()
                         .requestMatchers("/cart/**").authenticated()
+                        .requestMatchers("/profile/**").authenticated()
                         .anyRequest().permitAll())
 
                 .addFilterBefore(
