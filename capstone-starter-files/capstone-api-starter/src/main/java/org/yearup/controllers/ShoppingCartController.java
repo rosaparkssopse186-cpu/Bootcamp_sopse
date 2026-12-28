@@ -43,7 +43,8 @@ public class ShoppingCartController
     {
         User user = userService.getByUserName(principal.getName());
 
-        return shoppingCartService.addProduct(user.getId(), productId);
+        return shoppingCartService.addProduct(
+                user.getId(), productId);
     }
 
     @PutMapping("/products/{productId}")
@@ -65,8 +66,6 @@ public class ShoppingCartController
     {
         User user = userService.getByUserName(principal.getName());
 
-        shoppingCartService.clearCart(user.getId());
-
-        return shoppingCartService.getByUserId(user.getId());
+        return shoppingCartService.clearCart(user.getId());
     }
 }
